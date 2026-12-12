@@ -8,17 +8,18 @@ permissions:
 jobs:
   native-books:
     runs-on: ubuntu-24.04
+    container: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
     timeout-minutes: 15
     steps:
+      - name: Install supported native engine and Git
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates python3 gnucash python3-gnucash libdbd-sqlite3
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           submodules: true
       - name: Validate source references and accounting model
         run: python3 -m unittest discover -s tests -v
-      - name: Install official native engine
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gnucash python3-gnucash libdbd-sqlite3
       - name: Create and reopen native SQLite and XML books
         env:
           LD_LIBRARY_PATH: /usr/lib/x86_64-linux-gnu/gnucash
