@@ -5,6 +5,8 @@ from datetime import date,datetime,timezone
 from fractions import Fraction
 import json
 import os
+import re
+import subprocess
 from pathlib import Path
 from book_model import load
 
@@ -12,6 +14,9 @@ from book_model import load
 def generate(profile,fmt,output,report):
     p=load(profile)
     if output.exists() or report.exists() or output.resolve()==report.resolve():raise ValueError('refuse existing or overlapping output')
+    version_text=subprocess.check_output(['gnucash-cli','--version'],text=True)
+    version=re.search(r'GnuCash (\d+)\.(\d+)',version_text)
+    if version is None or tuple(map(int,version.groups()))<(5,14):raise ValueError('GnuCash 5.14 or newer required; older SQL backends are not accepted')
     from gnucash import Session,SessionOpenMode,Account,Transaction,Split,GncNumeric,GncCommodity,GncPrice
     from gnucash import gnucash_core_c as c
     from gnucash.gnucash_business import Customer,Vendor,Invoice,Entry
@@ -100,7 +105,7 @@ def generate(profile,fmt,output,report):
                 invoice=(book.InvoiceLookupByID if e['kind']=='customer-invoice' else book.BillLookupByID)(e['metadata']['invoice'])
                 if not invoice.IsPaid():raise ValueError('native invoice payment lost after reopen')
                 statuses.append({'id':invoice.GetID(),'paid':True})
-        result={'schema':'biziops.native-book-acceptance/v1','demoOnly':True,'nativeEngineReopened':True,'format':fmt,'accountCount':len(rows),'eventCount':len(tx),'allSplitsRefined':True,'nativeInvoices':statuses,'expected':p['expected'],'cashExchanged':False,'ownerMigrationApproval':False,'accounts':rows}
+        result={'schema':'biziops.native-book-acceptance/v1','demoOnly':True,'nativeEngineReopened':True,'engineVersion':version.group(0),'format':fmt,'accountCount':len(rows),'eventCount':len(tx),'allSplitsRefined':True,'nativeInvoices':statuses,'expected':p['expected'],'cashExchanged':False,'ownerMigrationApproval':False,'accounts':rows}
         report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
         print(json.dumps({k:v for k,v in result.items() if k not in ('accounts','expected','nativeInvoices')}))
     finally:s.end();s.destroy()

@@ -2,7 +2,7 @@
 
 1. `python3 -m unittest discover -s tests` validates source locks, chart structure,
    exact event balances, account roles, per-Credit controls and no-cash boundary.
-2. On a GnuCash 5 installation with official Python bindings, run:
+2. On a GnuCash 5.14 or newer installation with official Python bindings, run:
 
 ```sh
 python3 tools/native_book.py --profile books/bifurcate-software/book.json \
@@ -32,3 +32,8 @@ calling the generator itself always requires the real engine.
 The `.gnucash-xea` output is an account hierarchy example, not a transaction book.
 The XML `.gnucash` output is a complete native-engine demo book. Keep these distinct.
 No public evidence includes actual customer records.
+
+The generator rejects older versions. The hosted Ubuntu 24 distribution SQL
+backend reproduced a duplicate-book insertion failure; the native acceptance
+container pins Ubuntu 26.04 and tests its current GnuCash rather than silently
+claiming old-engine support. Desktop acceptance uses GnuCash 5.14.
