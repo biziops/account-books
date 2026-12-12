@@ -29,7 +29,7 @@ class Books(unittest.TestCase):
         d=json.loads((ROOT/'sources.lock.json').read_text())
         for r in d['git']:
             sha=subprocess.check_output(['git','-C',str(ROOT/r['path']),'rev-parse','HEAD'],text=True).strip();self.assertEqual(sha,r['commit'])
-            stage=subprocess.check_output(['git','-C',str(ROOT),'ls-files','--stage',r['path']],text=True);self.assertTrue(stage.startswith('160000 '))
+            stage=subprocess.check_output(['git','-c','safe.directory='+str(ROOT),'-C',str(ROOT),'ls-files','--stage',r['path']],text=True);self.assertTrue(stage.startswith('160000 '))
             for f in r['references']:self.assertEqual(hashlib.sha256((ROOT/r['path']/f['path']).read_bytes()).hexdigest(),f['sha256'])
         self.assertTrue(d['documents'])
     def test_original_and_chronology_are_enforced(self):
