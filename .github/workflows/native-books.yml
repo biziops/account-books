@@ -1,0 +1,34 @@
+name: Native account books
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native-books:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          submodules: true
+      - name: Validate source references and accounting model
+        run: python3 -m unittest discover -s tests -v
+      - name: Install official native engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gnucash python3-gnucash libdbd-sqlite3
+      - name: Create and reopen native SQLite and XML books
+        env:
+          LD_LIBRARY_PATH: /usr/lib/x86_64-linux-gnu/gnucash
+          GSETTINGS_BACKEND: memory
+        run: |
+          mkdir -p "$RUNNER_TEMP/books"
+          /usr/bin/python3 tools/native_book.py --profile books/bifurcate-software/book.json --format sqlite --output "$RUNNER_TEMP/books/bifurcate.gnucash" --report "$RUNNER_TEMP/books/sqlite-report.json"
+          /usr/bin/python3 tools/native_book.py --profile books/bifurcate-software/book.json --format xml --output "$RUNNER_TEMP/books/bifurcate.xml.gnucash" --report "$RUNNER_TEMP/books/xml-report.json"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: synthetic-native-books
+          path: ${{ runner.temp }}/books
+          retention-days: 14
