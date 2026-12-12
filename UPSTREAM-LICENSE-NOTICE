@@ -1,0 +1,3 @@
+GnuCash original license overview: upstream/gnucash/LICENSE.
+Upstream files remain in the pinned Git submodule. See sources.lock.json.
+Newly authored code and models: GPL-3.0-or-later; complete GPL text in LICENSE.
