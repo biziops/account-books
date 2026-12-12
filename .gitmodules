@@ -1,0 +1,6 @@
+[submodule "upstream/gnucash"]
+	path = upstream/gnucash
+	url = https://github.com/Gnucash/gnucash.git
+[submodule "upstream/opencost-website"]
+	path = upstream/opencost-website
+	url = https://github.com/opencost/opencost-website.git

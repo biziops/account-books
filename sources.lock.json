@@ -1,0 +1,79 @@
+{
+  "schema": "biziops.book-sources/v1",
+  "git": [
+    {
+      "kind": "git-submodule",
+      "path": "upstream/gnucash",
+      "url": "https://github.com/Gnucash/gnucash.git",
+      "commit": "603e6ced4673c10269b078259d31f1668a33b129",
+      "references": [
+        {
+          "path": "data/accounts/C/acctchrt_business.gnucash-xea",
+          "sha256": "06f47f35c53ca68108eb6fc8669964e592e832d47cd9831302eb14697d100b2a"
+        },
+        {
+          "path": "data/accounts/C/acctchrt_common.gnucash-xea",
+          "sha256": "fcb5b94561cd66b3634467c243a7b0f6ebabb8e19a4991e3f6f5405d3ec8f9d7"
+        },
+        {
+          "path": "data/accounts/zh_CN/acctchrt_business.gnucash-xea",
+          "sha256": "1b8a3f77adc85091d24d4b9360b78e2242757400f0227db17ffce7ec6fd598f7"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "94063db55ef325a24ef806dcd8e6d868c88722bd0239c6c0202b2224fa0e8be8"
+        }
+      ]
+    },
+    {
+      "kind": "git-submodule",
+      "path": "upstream/opencost-website",
+      "url": "https://github.com/opencost/opencost-website.git",
+      "commit": "85a9c1d2cdf7d838bd912ab5c086b1601ae98885",
+      "references": [
+        {
+          "path": "docs/configuration/on-prem.mdx",
+          "sha256": "bbe2dd3ef2e138924943c301be53d242220ba69552ada7efa0847cadc091c772"
+        },
+        {
+          "path": "docs/configuration/_custom_pricing.mdx",
+          "sha256": "271b7f09ecbdef82189d0f06a6a67b84796223550703b9ed85e00760c9518ea5"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "kind": "published-document",
+      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014725000052/snow-20250131.htm",
+      "usage": "design reference; no private chart or compliance claim",
+      "version": "Snowflake FY2025 Form 10-K, year ended 2025-01-31",
+      "sections": "Revenue Recognition; Deferred Revenue; Cost of Revenue",
+      "accessedDate": "2026-12-12"
+    },
+    {
+      "kind": "published-document",
+      "url": "https://s205.q4cdn.com/626266368/files/doc_financials/2026/ar/Salesforce-FY26-Annual-Report_Bookmarked.pdf",
+      "usage": "design reference; no private chart or compliance claim",
+      "version": "Salesforce FY2026 Annual Report",
+      "sections": "Consolidated statements; Revenue policies; Cost of revenues and operating expenses",
+      "accessedDate": "2026-12-12"
+    },
+    {
+      "kind": "published-document",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+      "usage": "design reference; no private chart or compliance claim",
+      "version": "IFRS 15 official overview, accessed 2026-12-12",
+      "sections": "Performance obligations and recognition framework",
+      "accessedDate": "2026-12-12"
+    },
+    {
+      "kind": "published-document",
+      "url": "https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2022/principal-versus-agent-software-reseller-may-2022.pdf",
+      "usage": "design reference; no private chart or compliance claim",
+      "version": "IFRIC agenda decision May 2022: Software reseller principal/agent",
+      "sections": "Principal versus agent assessment",
+      "accessedDate": "2026-12-12"
+    }
+  ]
+}

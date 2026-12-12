@@ -1,0 +1,1230 @@
+{
+  "schema": "biziops.native-account-book/v1",
+  "id": "bifurcate-software",
+  "version": "0.1.0",
+  "demoOnly": true,
+  "functionalCurrency": "USD",
+  "entity": "fictional-software-operator",
+  "commodities": [
+    {
+      "id": "BFC",
+      "name": "Bifurcate App Credit",
+      "namespace": "BIZIOPS-CREDIT",
+      "fraction": 1000
+    },
+    {
+      "id": "MODEL",
+      "name": "Model Service Credit",
+      "namespace": "BIZIOPS-CREDIT",
+      "fraction": 1000
+    }
+  ],
+  "valuations": [
+    {
+      "id": "demo-BFC-USD",
+      "unit": "BFC",
+      "currency": "USD",
+      "rate": "0.10",
+      "date": "2026-01-01",
+      "source": "synthetic contract accounting valuation; not a cash exchange"
+    },
+    {
+      "id": "demo-MODEL-USD",
+      "unit": "MODEL",
+      "currency": "USD",
+      "rate": "0.02",
+      "date": "2026-01-01",
+      "source": "synthetic contract accounting valuation; not a cash exchange"
+    }
+  ],
+  "accounts": [
+    {
+      "code": "1000",
+      "name": "资产 Assets",
+      "type": "ASSET",
+      "parent": null,
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "2000",
+      "name": "负债 Liabilities",
+      "type": "LIABILITY",
+      "parent": null,
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "3000",
+      "name": "权益 Equity",
+      "type": "EQUITY",
+      "parent": null,
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "4000",
+      "name": "收入 Revenue",
+      "type": "INCOME",
+      "parent": null,
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "5000",
+      "name": "成本费用 Expenses",
+      "type": "EXPENSE",
+      "parent": null,
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "1100",
+      "name": "流动资产 Current assets",
+      "type": "ASSET",
+      "parent": "1000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "1110",
+      "name": "资金池结算往来 Pool clearing",
+      "type": "ASSET",
+      "parent": "1100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "1120",
+      "name": "客户应收 Accounts receivable",
+      "type": "RECEIVABLE",
+      "parent": "1100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "1130",
+      "name": "供应方退款应收 Vendor refunds",
+      "type": "ASSET",
+      "parent": "1100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "1140",
+      "name": "预付软件服务 Prepaid services",
+      "type": "ASSET",
+      "parent": "1100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "1200",
+      "name": "内部 Credits Internal credits",
+      "type": "ASSET",
+      "parent": "1000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "1210",
+      "name": "BFC 软件额度",
+      "type": "ASSET",
+      "parent": "1200",
+      "unit": "BFC",
+      "placeholder": true
+    },
+    {
+      "code": "1211",
+      "name": "BFC 可用 Available",
+      "type": "ASSET",
+      "parent": "1210",
+      "unit": "BFC",
+      "placeholder": false
+    },
+    {
+      "code": "1212",
+      "name": "BFC 自用预留 Reserved",
+      "type": "ASSET",
+      "parent": "1210",
+      "unit": "BFC",
+      "placeholder": false
+    },
+    {
+      "code": "1220",
+      "name": "MODEL 模型额度",
+      "type": "ASSET",
+      "parent": "1200",
+      "unit": "MODEL",
+      "placeholder": true
+    },
+    {
+      "code": "1221",
+      "name": "MODEL 可用 Available",
+      "type": "ASSET",
+      "parent": "1220",
+      "unit": "MODEL",
+      "placeholder": false
+    },
+    {
+      "code": "1300",
+      "name": "软件无形资产 Software assets",
+      "type": "ASSET",
+      "parent": "1000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "1310",
+      "name": "符合政策的资本化软件 Capitalized software",
+      "type": "ASSET",
+      "parent": "1300",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "1320",
+      "name": "软件累计摊销 Accumulated amortization",
+      "type": "ASSET",
+      "parent": "1300",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "1900",
+      "name": "资产对账控制 Reconciliation control",
+      "type": "ASSET",
+      "parent": "1000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "2100",
+      "name": "客户履约义务 Customer obligations",
+      "type": "LIABILITY",
+      "parent": "2000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "2110",
+      "name": "BFC 客户预收",
+      "type": "LIABILITY",
+      "parent": "2100",
+      "unit": "BFC",
+      "placeholder": true
+    },
+    {
+      "code": "2111",
+      "name": "BFC 未履约可用 Prepaid available",
+      "type": "LIABILITY",
+      "parent": "2110",
+      "unit": "BFC",
+      "placeholder": false
+    },
+    {
+      "code": "2112",
+      "name": "BFC 已授权预留 Quota reserved",
+      "type": "LIABILITY",
+      "parent": "2110",
+      "unit": "BFC",
+      "placeholder": false
+    },
+    {
+      "code": "2113",
+      "name": "BFC 订阅递延 Subscription deferred",
+      "type": "LIABILITY",
+      "parent": "2110",
+      "unit": "BFC",
+      "placeholder": false
+    },
+    {
+      "code": "2120",
+      "name": "MODEL 客户预收",
+      "type": "LIABILITY",
+      "parent": "2100",
+      "unit": "MODEL",
+      "placeholder": true
+    },
+    {
+      "code": "2121",
+      "name": "MODEL 未履约 Prepaid",
+      "type": "LIABILITY",
+      "parent": "2120",
+      "unit": "MODEL",
+      "placeholder": false
+    },
+    {
+      "code": "2200",
+      "name": "应付款 Payables",
+      "type": "LIABILITY",
+      "parent": "2000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "2210",
+      "name": "软件及托管供应商 Vendor AP",
+      "type": "PAYABLE",
+      "parent": "2200",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "2220",
+      "name": "代收服务供应方款 Agency proceeds",
+      "type": "LIABILITY",
+      "parent": "2200",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "2230",
+      "name": "客户应付退款 Refunds payable",
+      "type": "LIABILITY",
+      "parent": "2200",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "2300",
+      "name": "应计负债 Accruals",
+      "type": "LIABILITY",
+      "parent": "2000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "2310",
+      "name": "已批准成本估计 Provision",
+      "type": "LIABILITY",
+      "parent": "2300",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "2320",
+      "name": "税费待配置 Tax payable",
+      "type": "LIABILITY",
+      "parent": "2300",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "2900",
+      "name": "负债对账控制 Reconciliation control",
+      "type": "LIABILITY",
+      "parent": "2000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "3100",
+      "name": "投入资本 Capital",
+      "type": "EQUITY",
+      "parent": "3000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "3200",
+      "name": "留存收益 Retained earnings",
+      "type": "EQUITY",
+      "parent": "3000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "3300",
+      "name": "迁移期初调整 Opening adjustments",
+      "type": "EQUITY",
+      "parent": "3000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "4100",
+      "name": "自有软件收入 Own software",
+      "type": "INCOME",
+      "parent": "4000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "4110",
+      "name": "按量软件收入 Usage",
+      "type": "INCOME",
+      "parent": "4100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "4120",
+      "name": "订阅收入 Subscription",
+      "type": "INCOME",
+      "parent": "4100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "4130",
+      "name": "支持与集成收入 Support",
+      "type": "INCOME",
+      "parent": "4100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "4140",
+      "name": "许可收入 待启用 License",
+      "type": "INCOME",
+      "parent": "4100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "4200",
+      "name": "代理净佣金 Agency commission",
+      "type": "INCOME",
+      "parent": "4000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "4900",
+      "name": "收入冲减 Contra revenue",
+      "type": "INCOME",
+      "parent": "4000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "4910",
+      "name": "用量退款 Usage refunds",
+      "type": "INCOME",
+      "parent": "4900",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "4920",
+      "name": "订阅退款 Subscription refunds",
+      "type": "INCOME",
+      "parent": "4900",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5100",
+      "name": "直接交付成本 Cost of revenue",
+      "type": "EXPENSE",
+      "parent": "5000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "5110",
+      "name": "CPU 托管成本 CPU hosting",
+      "type": "EXPENSE",
+      "parent": "5100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5120",
+      "name": "内存托管成本 RAM hosting",
+      "type": "EXPENSE",
+      "parent": "5100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5130",
+      "name": "存储托管成本 Storage hosting",
+      "type": "EXPENSE",
+      "parent": "5100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5140",
+      "name": "外部模型 API 成本",
+      "type": "EXPENSE",
+      "parent": "5100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5150",
+      "name": "交付支持成本 Delivery support",
+      "type": "EXPENSE",
+      "parent": "5100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5160",
+      "name": "网络交付成本 Bandwidth",
+      "type": "EXPENSE",
+      "parent": "5100",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5200",
+      "name": "研发 Research and development",
+      "type": "EXPENSE",
+      "parent": "5000",
+      "unit": "USD",
+      "placeholder": true
+    },
+    {
+      "code": "5210",
+      "name": "研发云资源 Development cloud",
+      "type": "EXPENSE",
+      "parent": "5200",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5220",
+      "name": "研发人员与服务 Engineering",
+      "type": "EXPENSE",
+      "parent": "5200",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5300",
+      "name": "销售与市场 Sales and marketing",
+      "type": "EXPENSE",
+      "parent": "5000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5400",
+      "name": "一般行政 General and administrative",
+      "type": "EXPENSE",
+      "parent": "5000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5500",
+      "name": "资金池结算费用 Pool fees",
+      "type": "EXPENSE",
+      "parent": "5000",
+      "unit": "USD",
+      "placeholder": false
+    },
+    {
+      "code": "5600",
+      "name": "软件摊销 Amortization",
+      "type": "EXPENSE",
+      "parent": "5000",
+      "unit": "USD",
+      "placeholder": false
+    }
+  ],
+  "events": [
+    {
+      "id": "001-capital",
+      "date": "2026-01-01",
+      "description": "内部 Credit 资本投入，无现金兑换",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1211",
+          "value": "50",
+          "quantity": "500"
+        },
+        {
+          "account": "3100",
+          "value": "-50",
+          "quantity": "-50"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "valuationRef": "demo-BFC-USD"
+      }
+    },
+    {
+      "id": "002-usage-prepay",
+      "date": "2026-01-02",
+      "description": "客户预付：履约前不确认收入",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1211",
+          "value": "100",
+          "quantity": "1000"
+        },
+        {
+          "account": "2111",
+          "value": "-100",
+          "quantity": "-1000"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "customer": "demo-customer",
+        "contract": "usage-contract-v1"
+      }
+    },
+    {
+      "id": "003-quota-reserve",
+      "date": "2026-01-03",
+      "description": "200 BFC 额度授权，仅重分类负债",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "2111",
+          "value": "20",
+          "quantity": "200"
+        },
+        {
+          "account": "2112",
+          "value": "-20",
+          "quantity": "-200"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "quota": "demo-quota",
+        "budgetCredit": "200",
+        "unit": "BFC"
+      }
+    },
+    {
+      "id": "004-usage-earned",
+      "date": "2026-01-04",
+      "description": "60 次软件调用 × 2 BFC，确认已交付收入",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "2112",
+          "value": "12",
+          "quantity": "120"
+        },
+        {
+          "account": "4110",
+          "value": "-12",
+          "quantity": "-12"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "measurement": "usage-001",
+        "model": "software-call/v1",
+        "quantity": "60",
+        "priceCredit": "2",
+        "unit": "BFC"
+      }
+    },
+    {
+      "id": "005-quota-release",
+      "date": "2026-01-05",
+      "description": "未使用的 80 BFC 返回可用履约义务",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "2112",
+          "value": "8",
+          "quantity": "80"
+        },
+        {
+          "account": "2111",
+          "value": "-8",
+          "quantity": "-80"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "quota": "demo-quota",
+        "chargeCreated": false
+      }
+    },
+    {
+      "id": "006-usage-refund",
+      "date": "2026-01-06",
+      "description": "关联原用量退款 20 BFC，保留原计量",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "4910",
+          "value": "2",
+          "quantity": "2"
+        },
+        {
+          "account": "2111",
+          "value": "-2",
+          "quantity": "-20"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "original": "004-usage-earned",
+        "refundCredit": "20",
+        "unit": "BFC",
+        "usageDeleted": false
+      }
+    },
+    {
+      "id": "007-subscription-prepay",
+      "date": "2026-01-07",
+      "description": "订阅预付 600 BFC，先计递延",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1211",
+          "value": "60",
+          "quantity": "600"
+        },
+        {
+          "account": "2113",
+          "value": "-60",
+          "quantity": "-600"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "contract": "subscription-six-months/v1"
+      }
+    },
+    {
+      "id": "008-subscription-earned",
+      "date": "2026-01-08",
+      "description": "首月交付，确认 100 BFC 等值订阅收入",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "2113",
+          "value": "10",
+          "quantity": "100"
+        },
+        {
+          "account": "4120",
+          "value": "-10",
+          "quantity": "-10"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "period": "2026-01",
+        "model": "subscription/v1"
+      }
+    },
+    {
+      "id": "009-support-invoice",
+      "date": "2026-01-09",
+      "description": "原生支持服务发票，暂未收款",
+      "kind": "customer-invoice",
+      "legs": [
+        {
+          "account": "1120",
+          "value": "5",
+          "quantity": "5"
+        },
+        {
+          "account": "4130",
+          "value": "-5",
+          "quantity": "-5"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-SUPPORT-001"
+      }
+    },
+    {
+      "id": "010-support-payment",
+      "date": "2026-01-10",
+      "description": "原生发票结算至资金池往来",
+      "kind": "customer-payment",
+      "legs": [
+        {
+          "account": "1110",
+          "value": "5",
+          "quantity": "5"
+        },
+        {
+          "account": "1120",
+          "value": "-5",
+          "quantity": "-5"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-SUPPORT-001"
+      }
+    },
+    {
+      "id": "011-pool-internal-settlement",
+      "date": "2026-01-11",
+      "description": "资金池以内部 BFC 结清往来，不发生现金",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1211",
+          "value": "5",
+          "quantity": "50"
+        },
+        {
+          "account": "1110",
+          "value": "-5",
+          "quantity": "-5"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "settlement": "demo-internal-credit-001"
+      }
+    },
+    {
+      "id": "012-model-prepay",
+      "date": "2026-01-12",
+      "description": "另一独立 MODEL Credit 单位预付",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1221",
+          "value": "2",
+          "quantity": "100"
+        },
+        {
+          "account": "2121",
+          "value": "-2",
+          "quantity": "-100"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "unit": "MODEL",
+        "valuationRef": "demo-MODEL-USD"
+      }
+    },
+    {
+      "id": "013-model-earned",
+      "date": "2026-01-13",
+      "description": "25 MODEL 的软件模型用量履约",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "2121",
+          "value": "0.5",
+          "quantity": "25"
+        },
+        {
+          "account": "4110",
+          "value": "-0.5",
+          "quantity": "-0.5"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "measurement": "model-001",
+        "model": "text-model/v1",
+        "unit": "MODEL"
+      }
+    },
+    {
+      "id": "014-agency-collection",
+      "date": "2026-01-14",
+      "description": "代理代收：只将佣金列为平台收入",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1211",
+          "value": "10",
+          "quantity": "100"
+        },
+        {
+          "account": "2220",
+          "value": "-9",
+          "quantity": "-9"
+        },
+        {
+          "account": "4200",
+          "value": "-1",
+          "quantity": "-1"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "role": "agent",
+        "grossCredit": "100",
+        "providerCredit": "90",
+        "feeCredit": "10"
+      }
+    },
+    {
+      "id": "015-agency-payout",
+      "date": "2026-01-15",
+      "description": "将应付服务供应方款以内部 Credit 结算",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "2220",
+          "value": "9",
+          "quantity": "9"
+        },
+        {
+          "account": "1211",
+          "value": "-9",
+          "quantity": "-90"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "role": "agent",
+        "original": "014-agency-collection"
+      }
+    },
+    {
+      "id": "016-hosting-bill",
+      "date": "2026-01-16",
+      "description": "原生供应商账单：CPU、内存、外部 API",
+      "kind": "vendor-bill",
+      "legs": [
+        {
+          "account": "5110",
+          "value": "2",
+          "quantity": "2"
+        },
+        {
+          "account": "5120",
+          "value": "1",
+          "quantity": "1"
+        },
+        {
+          "account": "5140",
+          "value": "1",
+          "quantity": "1"
+        },
+        {
+          "account": "2210",
+          "value": "-4",
+          "quantity": "-4"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-HOSTING-001"
+      }
+    },
+    {
+      "id": "017-hosting-payment",
+      "date": "2026-01-17",
+      "description": "原生供应商账单付至资金池清算",
+      "kind": "vendor-payment",
+      "legs": [
+        {
+          "account": "2210",
+          "value": "4",
+          "quantity": "4"
+        },
+        {
+          "account": "1110",
+          "value": "-4",
+          "quantity": "-4"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-HOSTING-001"
+      }
+    },
+    {
+      "id": "018-hosting-credit-settlement",
+      "date": "2026-01-18",
+      "description": "托管清算以 40 BFC 结清",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1110",
+          "value": "4",
+          "quantity": "4"
+        },
+        {
+          "account": "1211",
+          "value": "-4",
+          "quantity": "-40"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "original": "016-hosting-bill"
+      }
+    },
+    {
+      "id": "019-cost-provision",
+      "date": "2026-01-19",
+      "description": "明确批准的估计计提，原始观察不自动入账",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "5130",
+          "value": "0.21",
+          "quantity": "0.21"
+        },
+        {
+          "account": "2310",
+          "value": "-0.21",
+          "quantity": "-0.21"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "estimate": "synthetic-opencost-001",
+        "recognitionPolicy": "explicit-demo-provision",
+        "estimated": true
+      }
+    },
+    {
+      "id": "020-provision-reversal",
+      "date": "2026-01-20",
+      "description": "实际账单到达前先全额冲回估计",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "2310",
+          "value": "0.21",
+          "quantity": "0.21"
+        },
+        {
+          "account": "5130",
+          "value": "-0.21",
+          "quantity": "-0.21"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "original": "019-cost-provision"
+      }
+    },
+    {
+      "id": "021-storage-bill",
+      "date": "2026-01-21",
+      "description": "原生实际存储账单，与估计分离",
+      "kind": "vendor-bill",
+      "legs": [
+        {
+          "account": "5130",
+          "value": "0.25",
+          "quantity": "0.25"
+        },
+        {
+          "account": "2210",
+          "value": "-0.25",
+          "quantity": "-0.25"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-STORAGE-001",
+        "estimated": false
+      }
+    },
+    {
+      "id": "022-storage-payment",
+      "date": "2026-01-22",
+      "description": "原生存储账单清算",
+      "kind": "vendor-payment",
+      "legs": [
+        {
+          "account": "2210",
+          "value": "0.25",
+          "quantity": "0.25"
+        },
+        {
+          "account": "1110",
+          "value": "-0.25",
+          "quantity": "-0.25"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-STORAGE-001"
+      }
+    },
+    {
+      "id": "023-storage-credit-settlement",
+      "date": "2026-01-23",
+      "description": "存储清算以 2.5 BFC 结清",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1110",
+          "value": "0.25",
+          "quantity": "0.25"
+        },
+        {
+          "account": "1211",
+          "value": "-0.25",
+          "quantity": "-2.5"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false
+      }
+    },
+    {
+      "id": "024-operating-bill",
+      "date": "2026-01-24",
+      "description": "原生运营账单：研发、销售、行政分开",
+      "kind": "vendor-bill",
+      "legs": [
+        {
+          "account": "5210",
+          "value": "3",
+          "quantity": "3"
+        },
+        {
+          "account": "5300",
+          "value": "1",
+          "quantity": "1"
+        },
+        {
+          "account": "5400",
+          "value": "0.5",
+          "quantity": "0.5"
+        },
+        {
+          "account": "2210",
+          "value": "-4.5",
+          "quantity": "-4.5"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-OPERATING-001"
+      }
+    },
+    {
+      "id": "025-operating-payment",
+      "date": "2026-01-25",
+      "description": "原生运营账单清算",
+      "kind": "vendor-payment",
+      "legs": [
+        {
+          "account": "2210",
+          "value": "4.5",
+          "quantity": "4.5"
+        },
+        {
+          "account": "1110",
+          "value": "-4.5",
+          "quantity": "-4.5"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false,
+        "invoice": "DEMO-OPERATING-001"
+      }
+    },
+    {
+      "id": "026-operating-credit-settlement",
+      "date": "2026-01-26",
+      "description": "运营清算以 45 BFC 结清",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "1110",
+          "value": "4.5",
+          "quantity": "4.5"
+        },
+        {
+          "account": "1211",
+          "value": "-4.5",
+          "quantity": "-45"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false
+      }
+    },
+    {
+      "id": "027-pool-fee",
+      "date": "2026-01-27",
+      "description": "内部资金池结算费用，无外部现金",
+      "kind": "journal",
+      "legs": [
+        {
+          "account": "5500",
+          "value": "0.2",
+          "quantity": "0.2"
+        },
+        {
+          "account": "1211",
+          "value": "-0.2",
+          "quantity": "-2"
+        }
+      ],
+      "metadata": {
+        "demoOnly": true,
+        "cashMovement": false
+      }
+    }
+  ],
+  "controls": {
+    "mustCloseZero": [
+      "1110",
+      "1120",
+      "1212",
+      "1900",
+      "2112",
+      "2210",
+      "2220",
+      "2230",
+      "2310",
+      "2320",
+      "2900",
+      "3300"
+    ],
+    "cashAccountsAllowed": false,
+    "requireOwnerMigrationApproval": true
+  },
+  "expected": {
+    "quantities": {
+      "1211": "2070.5",
+      "1221": "100",
+      "2111": "-900",
+      "2113": "-500",
+      "2121": "-75"
+    },
+    "functionalTotals": {
+      "assets": "209.05",
+      "liabilities": "-141.5",
+      "capital": "-50",
+      "netIncome": "17.55"
+    }
+  }
+}
