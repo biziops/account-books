@@ -12,3 +12,7 @@ Identity/Billing services.
 
 All demo transactions and valuations are synthetic. No production migration is
 accepted until the owner reviews the complete native book in GnuCash.
+
+## Period reports
+
+Call `tools.statements.statements(book, start, end)` with a validated native profile and ISO dates. The period includes start and excludes end. Use exact functional values from posted legs. Results are Fractions. The income report includes contra revenue, expenses and a signed chart breakdown. The closing balance sheet carries prior-period earnings. Direct cash flow groups only explicitly marked cash-equivalent accounts and classified operating, investing and financing movements. Credit balances and pool receivables are not bank cash. Inputs without mapped bank activity describe the book's scope only.
