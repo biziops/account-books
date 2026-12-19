@@ -1,13 +1,9 @@
-# Account-book library
+# Project links
 
-Use signed commits and reviewed pull requests. This repository owns versioned
-book templates, source references and synthetic acceptance only. It is not a
-runtime ledger writer and cannot authorize production migration or cash moves.
-Reference Git-backed sources with pinned submodules; do not vendor their files.
-Non-Git documents require source/version and design-use attribution.
-Company public reports are design references, not copied private charts or
-certification of statutory compliance. Native GnuCash creation, reopen, exact
-balances and desktop inspection are separate evidence. No real customer data,
-credentials or runtime topology belongs here. Changes to shared resources follow
-the RE8CH agent-presence protocol. Production migration requires the owner's
-explicit acceptance of the complete native book.
+- [Projects](https://github.com/orgs/biziops/projects)
+- [Issues](https://github.com/biziops/account-books/issues)
+- [Discussions](https://github.com/biziops/account-books/discussions)
+- [Reviewed examples](https://github.com/biziops/account-books/pulls?q=is%3Apr+is%3Amerged)
+- [Project context](https://github.com/biziops/account-books/discussions/6)
+- [Migration](https://github.com/biziops/account-books/issues/5)
+- [Repository history](https://github.com/biziops/account-books/commits/main/)
