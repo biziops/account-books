@@ -6,6 +6,7 @@ Identity/Billing services.
 
 - [Book set](books/index.json): separate accounting entities and planned profiles.
 - [Bifurcate software book](books/bifurcate-software/README.md): first implemented profile.
+- [Cloud service distribution book](books/cloud-service-distribution/README.md): the distributor's book behind Catalog, with participant perspectives.
 - [Design sources and decisions](docs/SOURCES.md): official chart examples and public software reporting.
 - [Accounting boundaries](docs/ACCOUNTING-POLICY.md): internal Credits, valuations, estimates and cash pools.
 - [Reproduce and validate](docs/ACCEPTANCE.md): native XML/SQLite creation and read-back.

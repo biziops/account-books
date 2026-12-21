@@ -1,0 +1,792 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gnc-account-example xmlns="http://www.gnucash.org/XML/" xmlns:act="http://www.gnucash.org/XML/act" xmlns:cmdty="http://www.gnucash.org/XML/cmdty" xmlns:gnc="http://www.gnucash.org/XML/gnc" xmlns:gnc-act="http://www.gnucash.org/XML/gnc-act" xmlns:slot="http://www.gnucash.org/XML/slot">
+  <gnc-act:title>云服务分发账户模板</gnc-act:title>
+  <gnc-act:short-description>Cloud service distributor hierarchy with participant perspectives</gnc-act:short-description>
+  <gnc-act:long-description>Synthetic distributor book: customer Credit obligations, quota escrow, provider settlement, platform fees, own services, infrastructure costs. Participant perspectives are derived, not copied.</gnc-act:long-description>
+  <gnc-act:exclude-from-select-all>1</gnc-act:exclude-from-select-all>
+  <gnc:account version="2.0.0">
+    <act:name>Root Account</act:name>
+    <act:id type="new">81ecd1118d6e5da1a4c033cf2569b8a7</act:id>
+    <act:type>ROOT</act:type>
+    <act:commodity-scu>0</act:commodity-scu>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>资产 Assets</act:name>
+    <act:id type="new">50aa17a1181655339b2fb96d8de89f65</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1000</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">81ecd1118d6e5da1a4c033cf2569b8a7</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>负债 Liabilities</act:name>
+    <act:id type="new">245e33c29b015fe8acb7c93b98db5611</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2000</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">81ecd1118d6e5da1a4c033cf2569b8a7</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>权益 Equity</act:name>
+    <act:id type="new">1e7b82962d5b5e29b129216615407cff</act:id>
+    <act:type>EQUITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>3000</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">81ecd1118d6e5da1a4c033cf2569b8a7</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>收入 Revenue</act:name>
+    <act:id type="new">e2160795868050c8ab45d32a81bfed5d</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4000</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">81ecd1118d6e5da1a4c033cf2569b8a7</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>成本费用 Expenses</act:name>
+    <act:id type="new">210bf0eeb4495723a14e35a7074965d6</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5000</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">81ecd1118d6e5da1a4c033cf2569b8a7</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>流动资产 Current assets</act:name>
+    <act:id type="new">0685d48d52965bf6923658a6c8d14f3e</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1100</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">50aa17a1181655339b2fb96d8de89f65</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>资金池结算往来 Pool clearing</act:name>
+    <act:id type="new">75990a1d78795f999e3dd91e07ff107b</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1110</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">0685d48d52965bf6923658a6c8d14f3e</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>客户应收 Accounts receivable</act:name>
+    <act:id type="new">8342f64eff7d5c72b4c2545fa05d4b5e</act:id>
+    <act:type>RECEIVABLE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1120</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">0685d48d52965bf6923658a6c8d14f3e</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>平台自有 Credit Platform-held credits</act:name>
+    <act:id type="new">1de3350f8a9d5462bb5737bf25f96429</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1200</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">50aa17a1181655339b2fb96d8de89f65</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>平台运营钱包 Platform operating wallet</act:name>
+    <act:id type="new">8583043a0e0959ee9dc72c2aa55db2c0</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1210</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">1de3350f8a9d5462bb5737bf25f96429</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>基础设施资产 Infrastructure</act:name>
+    <act:id type="new">888fe162e2ac5ad2ab0789ff8752d0d5</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1300</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">50aa17a1181655339b2fb96d8de89f65</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>计算存储网络设备 Equipment</act:name>
+    <act:id type="new">4d09dc5979d853ff8c4d709cc880eedb</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1310</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">888fe162e2ac5ad2ab0789ff8752d0d5</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>设备累计折旧 Accumulated depreciation</act:name>
+    <act:id type="new">67c0f2c5917b5b0c92477e66fe6179e9</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1390</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">888fe162e2ac5ad2ab0789ff8752d0d5</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>资产对账控制 Reconciliation control</act:name>
+    <act:id type="new">e5aa28e6ca055e5bb0ced83497dbe071</act:id>
+    <act:type>ASSET</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>1900</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">50aa17a1181655339b2fb96d8de89f65</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>客户 Credit 义务 Customer credit obligations</act:name>
+    <act:id type="new">d4690901d9155823943380c53fd132f0</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2100</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">245e33c29b015fe8acb7c93b98db5611</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>客户可用余额 Wallets available</act:name>
+    <act:id type="new">47e6f331f073593dbd1ab4aa71fee794</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2110</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">d4690901d9155823943380c53fd132f0</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>配额预留 Quota escrow</act:name>
+    <act:id type="new">61c9c1172eca583e84a06550bb4d0327</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2120</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">d4690901d9155823943380c53fd132f0</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>订阅递延 Subscription deferred</act:name>
+    <act:id type="new">f4074d453a32557cae7ec96a766d83a9</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2130</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">d4690901d9155823943380c53fd132f0</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>服务发布方往来 Provider settlement</act:name>
+    <act:id type="new">13df192747095f1dbd554a226485d827</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2200</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">245e33c29b015fe8acb7c93b98db5611</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>发布方待兑出 Provider payout pending</act:name>
+    <act:id type="new">59a813f20d4055dd9c96445a2ea41af8</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2210</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">13df192747095f1dbd554a226485d827</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>供应商应付 Supplier payables</act:name>
+    <act:id type="new">66f734418f305461b1dfe5adffc21719</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2300</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">245e33c29b015fe8acb7c93b98db5611</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>基础设施供应商应付 Infrastructure AP</act:name>
+    <act:id type="new">0da55a3878845b2eb56434da95428ed6</act:id>
+    <act:type>PAYABLE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2310</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">66f734418f305461b1dfe5adffc21719</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>外部模型 API 应付 Model API AP</act:name>
+    <act:id type="new">43051f519459555e9d4687e298150c26</act:id>
+    <act:type>PAYABLE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2320</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">66f734418f305461b1dfe5adffc21719</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>已批准成本估计 Cost provision</act:name>
+    <act:id type="new">5bdf856319c65609b84d266f84ce6c1f</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2400</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">245e33c29b015fe8acb7c93b98db5611</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>税费待配置 Tax payable</act:name>
+    <act:id type="new">0530fc9547075e4994428166a6b61924</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2500</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">245e33c29b015fe8acb7c93b98db5611</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>负债对账控制 Reconciliation control</act:name>
+    <act:id type="new">b358096bf17050b3bb18926e45973151</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2900</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">245e33c29b015fe8acb7c93b98db5611</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>投入资本 Capital</act:name>
+    <act:id type="new">ef5914c5a1445837b04f5eae6be2fd4f</act:id>
+    <act:type>EQUITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>3100</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">1e7b82962d5b5e29b129216615407cff</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>Credit 发行 Credit issuance</act:name>
+    <act:id type="new">13e59e08b523573494448dcf831a38f0</act:id>
+    <act:type>EQUITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>3200</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">1e7b82962d5b5e29b129216615407cff</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>留存收益 Retained earnings</act:name>
+    <act:id type="new">e373348c5e8251c1b07a3fc3cdbb8fb0</act:id>
+    <act:type>EQUITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>3300</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">1e7b82962d5b5e29b129216615407cff</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>迁移期初调整 Opening adjustments</act:name>
+    <act:id type="new">c7cb03b95c3953de9f6a192ec81e3429</act:id>
+    <act:type>EQUITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>3400</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">1e7b82962d5b5e29b129216615407cff</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>平台自营服务收入 Own services</act:name>
+    <act:id type="new">e1ba1d9dd6395e4790c14414bd0f1bfd</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4100</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">e2160795868050c8ab45d32a81bfed5d</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>自营按量收入 Usage</act:name>
+    <act:id type="new">bbbd30dc39fb5e438fe6435f2dcf54be</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4110</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">e1ba1d9dd6395e4790c14414bd0f1bfd</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>自营订阅收入 Subscription</act:name>
+    <act:id type="new">18de2fbc304f5277baf2f792a98a8c75</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4120</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">e1ba1d9dd6395e4790c14414bd0f1bfd</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>自营开通收入 Provisioning</act:name>
+    <act:id type="new">95c7e03b7c1e57d58d71b0737a67b918</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4130</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">e1ba1d9dd6395e4790c14414bd0f1bfd</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>分发收入 Distribution</act:name>
+    <act:id type="new">48bbbca0a22052689c64d4ea68ca4076</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4200</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">e2160795868050c8ab45d32a81bfed5d</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>平台费 Platform fee</act:name>
+    <act:id type="new">8304bcd2f3005728b36d43a2b2e42a09</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4210</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">48bbbca0a22052689c64d4ea68ca4076</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>收入抵减 Contra revenue</act:name>
+    <act:id type="new">27e29be3a30f5fcd876fa3d465b11ff6</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4900</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">e2160795868050c8ab45d32a81bfed5d</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>自营用量退款 Usage refunds</act:name>
+    <act:id type="new">a5333e59459a53ebaea58a160f6cf9be</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4910</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">27e29be3a30f5fcd876fa3d465b11ff6</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>自营订阅退款 Subscription refunds</act:name>
+    <act:id type="new">e08a21a789545b07a46ca62b403ac475</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4920</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">27e29be3a30f5fcd876fa3d465b11ff6</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>平台费退还 Fee refunds</act:name>
+    <act:id type="new">195d88a29497550b908dbf1dd28732b9</act:id>
+    <act:type>INCOME</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>4930</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">27e29be3a30f5fcd876fa3d465b11ff6</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>交付成本 Cost of delivery</act:name>
+    <act:id type="new">3e8d2e4aef305910b79bc0217fd91794</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5100</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">210bf0eeb4495723a14e35a7074965d6</act:parent>
+    <act:slots>
+      <slot>
+        <slot:key>placeholder</slot:key>
+        <slot:value type="string">true</slot:value>
+      </slot>
+    </act:slots>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>CPU 托管 CPU hosting</act:name>
+    <act:id type="new">3ae78d192e0d576e96f88b11aa14ace2</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5110</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>内存托管 RAM hosting</act:name>
+    <act:id type="new">8b04dda916295529b52628a9b8e6f200</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5120</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>存储托管 Storage hosting</act:name>
+    <act:id type="new">a45e95bd393b528bbbf4025d384ee78c</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5130</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>外部模型 API Model API</act:name>
+    <act:id type="new">ecc5f1b1281d580fb03225879144dd30</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5140</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>交付支持 Delivery support</act:name>
+    <act:id type="new">201610a995e6574d96eaa161d7fe4b97</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5150</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>网络交付 Bandwidth</act:name>
+    <act:id type="new">5e225fa9552353c097b92ff49193585a</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5160</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>设备折旧 Depreciation</act:name>
+    <act:id type="new">1cb895e5b3285f10a9bb65a33bd44427</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5170</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>平台自用服务消耗 Internal consumption</act:name>
+    <act:id type="new">5c529d8b37d35212b507615ca1de795d</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5180</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">3e8d2e4aef305910b79bc0217fd91794</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>研发 Engineering</act:name>
+    <act:id type="new">899a9c6204f150ac8fb40cd8c4ca5cd2</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5200</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">210bf0eeb4495723a14e35a7074965d6</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>销售与市场 Sales and marketing</act:name>
+    <act:id type="new">e90af7a75ebf591486f5d4d1d0b1c97f</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5300</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">210bf0eeb4495723a14e35a7074965d6</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>一般行政 General and administrative</act:name>
+    <act:id type="new">99d85014299d5e8f90f2c86261261a9c</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5400</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">210bf0eeb4495723a14e35a7074965d6</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
+    <act:name>资金池结算费用 Pool fees</act:name>
+    <act:id type="new">fb1d0a56319751b880156ef588fca0ef</act:id>
+    <act:type>EXPENSE</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>5500</act:code>
+    <act:description>Native profile commodity: CNY</act:description>
+    <act:parent type="new">210bf0eeb4495723a14e35a7074965d6</act:parent>
+  </gnc:account>
+</gnc-account-example>

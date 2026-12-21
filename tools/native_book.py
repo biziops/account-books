@@ -24,7 +24,7 @@ def generate(profile,fmt,output,report):
         f=Fraction(v);return GncNumeric(f.numerator,f.denominator)
     s=Session(('sqlite3' if fmt=='sqlite' else 'xml')+'://'+str(output.resolve()),SessionOpenMode.SESSION_NEW_STORE)
     try:
-        book=s.book;root=book.get_root_account();root.SetName('Bifurcate 软件应用示例 Demo only')
+        book=s.book;root=book.get_root_account();root.SetName(p.get('rootName','Bifurcate 软件应用示例 Demo only'))
         table=book.get_table();units={p['functionalCurrency']:table.lookup('CURRENCY',p['functionalCurrency'])}
         for u in p['commodities']:
             v=GncCommodity(book,u['name'],u['namespace'],u['id'],'',u['fraction']);table.insert(v);units[u['id']]=v

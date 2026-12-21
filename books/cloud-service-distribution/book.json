@@ -1,0 +1,996 @@
+{
+ "schema": "biziops.native-account-book/v1",
+ "id": "cloud-service-distribution",
+ "version": "0.1.0",
+ "demoOnly": true,
+ "functionalCurrency": "CNY",
+ "entity": "fictional-cloud-service-distributor",
+ "title": "云服务分发账户模板",
+ "shortDescription": "Cloud service distributor hierarchy with participant perspectives",
+ "longDescription": "Synthetic distributor book: customer Credit obligations, quota escrow, provider settlement, platform fees, own services, infrastructure costs. Participant perspectives are derived, not copied.",
+ "rootName": "云服务分发示例 Demo only",
+ "commodities": [
+  {
+   "id": "CREDITS",
+   "name": "Platform Credits",
+   "namespace": "BIZIOPS-CREDIT",
+   "fraction": 1
+  }
+ ],
+ "valuations": [
+  {
+   "id": "demo-CREDITS-CNY",
+   "unit": "CREDITS",
+   "currency": "CNY",
+   "rate": "0.01",
+   "date": "2026-01-01",
+   "source": "synthetic accounting valuation; not a cash exchange or redemption promise"
+  }
+ ],
+ "accounts": [
+  {
+   "code": "1000",
+   "name": "资产 Assets",
+   "type": "ASSET",
+   "parent": null,
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "2000",
+   "name": "负债 Liabilities",
+   "type": "LIABILITY",
+   "parent": null,
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "3000",
+   "name": "权益 Equity",
+   "type": "EQUITY",
+   "parent": null,
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "4000",
+   "name": "收入 Revenue",
+   "type": "INCOME",
+   "parent": null,
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "5000",
+   "name": "成本费用 Expenses",
+   "type": "EXPENSE",
+   "parent": null,
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "1100",
+   "name": "流动资产 Current assets",
+   "type": "ASSET",
+   "parent": "1000",
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "1110",
+   "name": "资金池结算往来 Pool clearing",
+   "type": "ASSET",
+   "parent": "1100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "pool-clearing"
+  },
+  {
+   "code": "1120",
+   "name": "客户应收 Accounts receivable",
+   "type": "RECEIVABLE",
+   "parent": "1100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "receivable"
+  },
+  {
+   "code": "1200",
+   "name": "平台自有 Credit Platform-held credits",
+   "type": "ASSET",
+   "parent": "1000",
+   "unit": "CREDITS",
+   "placeholder": true
+  },
+  {
+   "code": "1210",
+   "name": "平台运营钱包 Platform operating wallet",
+   "type": "ASSET",
+   "parent": "1200",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "platform-wallet"
+  },
+  {
+   "code": "1300",
+   "name": "基础设施资产 Infrastructure",
+   "type": "ASSET",
+   "parent": "1000",
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "1310",
+   "name": "计算存储网络设备 Equipment",
+   "type": "ASSET",
+   "parent": "1300",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "equipment"
+  },
+  {
+   "code": "1390",
+   "name": "设备累计折旧 Accumulated depreciation",
+   "type": "ASSET",
+   "parent": "1300",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "accumulated-depreciation"
+  },
+  {
+   "code": "1900",
+   "name": "资产对账控制 Reconciliation control",
+   "type": "ASSET",
+   "parent": "1000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "asset-control"
+  },
+  {
+   "code": "2100",
+   "name": "客户 Credit 义务 Customer credit obligations",
+   "type": "LIABILITY",
+   "parent": "2000",
+   "unit": "CREDITS",
+   "placeholder": true
+  },
+  {
+   "code": "2110",
+   "name": "客户可用余额 Wallets available",
+   "type": "LIABILITY",
+   "parent": "2100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "consumer-wallet"
+  },
+  {
+   "code": "2120",
+   "name": "配额预留 Quota escrow",
+   "type": "LIABILITY",
+   "parent": "2100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "quota-escrow"
+  },
+  {
+   "code": "2130",
+   "name": "订阅递延 Subscription deferred",
+   "type": "LIABILITY",
+   "parent": "2100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "subscription-deferred"
+  },
+  {
+   "code": "2200",
+   "name": "服务发布方往来 Provider settlement",
+   "type": "LIABILITY",
+   "parent": "2000",
+   "unit": "CREDITS",
+   "placeholder": true
+  },
+  {
+   "code": "2210",
+   "name": "发布方待兑出 Provider payout pending",
+   "type": "LIABILITY",
+   "parent": "2200",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "provider-payout"
+  },
+  {
+   "code": "2300",
+   "name": "供应商应付 Supplier payables",
+   "type": "LIABILITY",
+   "parent": "2000",
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "2310",
+   "name": "基础设施供应商应付 Infrastructure AP",
+   "type": "PAYABLE",
+   "parent": "2300",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "supplier-payable"
+  },
+  {
+   "code": "2320",
+   "name": "外部模型 API 应付 Model API AP",
+   "type": "PAYABLE",
+   "parent": "2300",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "model-api-payable"
+  },
+  {
+   "code": "2400",
+   "name": "已批准成本估计 Cost provision",
+   "type": "LIABILITY",
+   "parent": "2000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "cost-provision"
+  },
+  {
+   "code": "2500",
+   "name": "税费待配置 Tax payable",
+   "type": "LIABILITY",
+   "parent": "2000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "tax"
+  },
+  {
+   "code": "2900",
+   "name": "负债对账控制 Reconciliation control",
+   "type": "LIABILITY",
+   "parent": "2000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "liability-control"
+  },
+  {
+   "code": "3100",
+   "name": "投入资本 Capital",
+   "type": "EQUITY",
+   "parent": "3000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "capital"
+  },
+  {
+   "code": "3200",
+   "name": "Credit 发行 Credit issuance",
+   "type": "EQUITY",
+   "parent": "3000",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "issuance"
+  },
+  {
+   "code": "3300",
+   "name": "留存收益 Retained earnings",
+   "type": "EQUITY",
+   "parent": "3000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "retained"
+  },
+  {
+   "code": "3400",
+   "name": "迁移期初调整 Opening adjustments",
+   "type": "EQUITY",
+   "parent": "3000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "opening"
+  },
+  {
+   "code": "4100",
+   "name": "平台自营服务收入 Own services",
+   "type": "INCOME",
+   "parent": "4000",
+   "unit": "CREDITS",
+   "placeholder": true
+  },
+  {
+   "code": "4110",
+   "name": "自营按量收入 Usage",
+   "type": "INCOME",
+   "parent": "4100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "own-usage-revenue"
+  },
+  {
+   "code": "4120",
+   "name": "自营订阅收入 Subscription",
+   "type": "INCOME",
+   "parent": "4100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "own-subscription-revenue"
+  },
+  {
+   "code": "4130",
+   "name": "自营开通收入 Provisioning",
+   "type": "INCOME",
+   "parent": "4100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "own-provisioning-revenue"
+  },
+  {
+   "code": "4200",
+   "name": "分发收入 Distribution",
+   "type": "INCOME",
+   "parent": "4000",
+   "unit": "CREDITS",
+   "placeholder": true
+  },
+  {
+   "code": "4210",
+   "name": "平台费 Platform fee",
+   "type": "INCOME",
+   "parent": "4200",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "platform-fee"
+  },
+  {
+   "code": "4900",
+   "name": "收入抵减 Contra revenue",
+   "type": "INCOME",
+   "parent": "4000",
+   "unit": "CREDITS",
+   "placeholder": true
+  },
+  {
+   "code": "4910",
+   "name": "自营用量退款 Usage refunds",
+   "type": "INCOME",
+   "parent": "4900",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "usage-refund"
+  },
+  {
+   "code": "4920",
+   "name": "自营订阅退款 Subscription refunds",
+   "type": "INCOME",
+   "parent": "4900",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "subscription-refund"
+  },
+  {
+   "code": "4930",
+   "name": "平台费退还 Fee refunds",
+   "type": "INCOME",
+   "parent": "4900",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "fee-refund"
+  },
+  {
+   "code": "5100",
+   "name": "交付成本 Cost of delivery",
+   "type": "EXPENSE",
+   "parent": "5000",
+   "unit": "CNY",
+   "placeholder": true
+  },
+  {
+   "code": "5110",
+   "name": "CPU 托管 CPU hosting",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "cost-cpu"
+  },
+  {
+   "code": "5120",
+   "name": "内存托管 RAM hosting",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "cost-ram"
+  },
+  {
+   "code": "5130",
+   "name": "存储托管 Storage hosting",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "cost-storage"
+  },
+  {
+   "code": "5140",
+   "name": "外部模型 API Model API",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "cost-model-api"
+  },
+  {
+   "code": "5150",
+   "name": "交付支持 Delivery support",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "cost-support"
+  },
+  {
+   "code": "5160",
+   "name": "网络交付 Bandwidth",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "cost-network"
+  },
+  {
+   "code": "5170",
+   "name": "设备折旧 Depreciation",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "depreciation"
+  },
+  {
+   "code": "5180",
+   "name": "平台自用服务消耗 Internal consumption",
+   "type": "EXPENSE",
+   "parent": "5100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "platform-consumption"
+  },
+  {
+   "code": "5200",
+   "name": "研发 Engineering",
+   "type": "EXPENSE",
+   "parent": "5000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "opex-engineering"
+  },
+  {
+   "code": "5300",
+   "name": "销售与市场 Sales and marketing",
+   "type": "EXPENSE",
+   "parent": "5000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "opex-sales"
+  },
+  {
+   "code": "5400",
+   "name": "一般行政 General and administrative",
+   "type": "EXPENSE",
+   "parent": "5000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "opex-admin"
+  },
+  {
+   "code": "5500",
+   "name": "资金池结算费用 Pool fees",
+   "type": "EXPENSE",
+   "parent": "5000",
+   "unit": "CNY",
+   "placeholder": false,
+   "role": "opex-pool-fees"
+  }
+ ],
+ "events": [
+  {
+   "id": "001-capital",
+   "date": "2026-01-01",
+   "description": "投入设备资本，无现金",
+   "kind": "journal",
+   "legs": [
+    {
+     "account": "1310",
+     "value": "30000",
+     "quantity": "30000"
+    },
+    {
+     "account": "3100",
+     "value": "-30000",
+     "quantity": "-30000"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false
+   }
+  },
+  {
+   "id": "002-purchase",
+   "date": "2026-01-02",
+   "description": "消费方通过资金池购入 100,000 Credits",
+   "kind": "purchase",
+   "legs": [
+    {
+     "account": "1110",
+     "value": "1000",
+     "quantity": "1000"
+    },
+    {
+     "account": "2110",
+     "value": "-1000",
+     "quantity": "-100000",
+     "party": "org:demo-consumer"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "poolReceipt": "demo-pool-receipt-1"
+   }
+  },
+  {
+   "id": "003-grant",
+   "date": "2026-01-02",
+   "description": "赠送 5,000 Credits（发行，无现金）",
+   "kind": "grant",
+   "legs": [
+    {
+     "account": "3200",
+     "value": "50",
+     "quantity": "5000"
+    },
+    {
+     "account": "2110",
+     "value": "-50",
+     "quantity": "-5000",
+     "party": "org:demo-consumer"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false
+   }
+  },
+  {
+   "id": "004-reserve",
+   "date": "2026-01-03",
+   "description": "建立配额并预留 20,000 Credits",
+   "kind": "reserve",
+   "legs": [
+    {
+     "account": "2110",
+     "value": "200",
+     "quantity": "20000",
+     "party": "org:demo-consumer"
+    },
+    {
+     "account": "2120",
+     "value": "-200",
+     "quantity": "-20000",
+     "party": "org:demo-consumer"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "quota": "demo-quota-1"
+   }
+  },
+  {
+   "id": "005-settle-provider",
+   "date": "2026-01-04",
+   "description": "结算发布方服务 12,000 Credits，平台费 10%",
+   "kind": "settle",
+   "legs": [
+    {
+     "account": "2120",
+     "value": "120",
+     "quantity": "12000",
+     "party": "org:demo-consumer"
+    },
+    {
+     "account": "2110",
+     "value": "-108",
+     "quantity": "-10800",
+     "party": "org:demo-provider"
+    },
+    {
+     "account": "4210",
+     "value": "-12",
+     "quantity": "-1200"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "quota": "demo-quota-1",
+    "service": "demo-provider-service",
+    "provider": "org:demo-provider",
+    "evidence": {
+     "meter": "app.artifact_gib_hour",
+     "quantity": "1200",
+     "measurementUnit": "GiB·h",
+     "modelRevision": "r1"
+    }
+   }
+  },
+  {
+   "id": "006-settle-own",
+   "date": "2026-01-05",
+   "description": "结算平台自营服务 3,000 Credits",
+   "kind": "settle",
+   "legs": [
+    {
+     "account": "2120",
+     "value": "30",
+     "quantity": "3000",
+     "party": "org:demo-consumer"
+    },
+    {
+     "account": "4110",
+     "value": "-30",
+     "quantity": "-3000"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "quota": "demo-quota-1",
+    "service": "demo-platform-service"
+   }
+  },
+  {
+   "id": "007-refund",
+   "date": "2026-01-06",
+   "description": "退还 005 中 1,000 Credits，含平台费",
+   "kind": "refund",
+   "legs": [
+    {
+     "account": "2110",
+     "value": "-10",
+     "quantity": "-1000",
+     "party": "org:demo-consumer"
+    },
+    {
+     "account": "2110",
+     "value": "9",
+     "quantity": "900",
+     "party": "org:demo-provider"
+    },
+    {
+     "account": "4930",
+     "value": "1",
+     "quantity": "100"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "original": "005-settle-provider",
+    "provider": "org:demo-provider"
+   }
+  },
+  {
+   "id": "008-release",
+   "date": "2026-01-07",
+   "description": "关闭配额，释放未用 5,000 Credits",
+   "kind": "release",
+   "legs": [
+    {
+     "account": "2120",
+     "value": "50",
+     "quantity": "5000",
+     "party": "org:demo-consumer"
+    },
+    {
+     "account": "2110",
+     "value": "-50",
+     "quantity": "-5000",
+     "party": "org:demo-consumer"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "quota": "demo-quota-1"
+   }
+  },
+  {
+   "id": "009-hosting-bill",
+   "date": "2026-01-08",
+   "description": "基础设施供应商托管账单",
+   "kind": "journal",
+   "legs": [
+    {
+     "account": "5110",
+     "value": "400",
+     "quantity": "400"
+    },
+    {
+     "account": "5120",
+     "value": "200",
+     "quantity": "200"
+    },
+    {
+     "account": "5130",
+     "value": "150",
+     "quantity": "150"
+    },
+    {
+     "account": "5160",
+     "value": "100",
+     "quantity": "100"
+    },
+    {
+     "account": "2310",
+     "value": "-850",
+     "quantity": "-850"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "vendor": "demo-supplier"
+   }
+  },
+  {
+   "id": "010-supplier-paid",
+   "date": "2026-01-09",
+   "description": "资金池代付供应商",
+   "kind": "journal",
+   "legs": [
+    {
+     "account": "2310",
+     "value": "850",
+     "quantity": "850"
+    },
+    {
+     "account": "1110",
+     "value": "-850",
+     "quantity": "-850"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false
+   }
+  },
+  {
+   "id": "011-depreciation",
+   "date": "2026-01-31",
+   "description": "设备折旧",
+   "kind": "journal",
+   "legs": [
+    {
+     "account": "5170",
+     "value": "500",
+     "quantity": "500"
+    },
+    {
+     "account": "1390",
+     "value": "-500",
+     "quantity": "-500"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false
+   }
+  },
+  {
+   "id": "012-payout",
+   "date": "2026-01-31",
+   "description": "发布方兑出 5,000 Credits 经资金池付款",
+   "kind": "payout",
+   "legs": [
+    {
+     "account": "2110",
+     "value": "50",
+     "quantity": "5000",
+     "party": "org:demo-provider"
+    },
+    {
+     "account": "1110",
+     "value": "-50",
+     "quantity": "-50"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false,
+    "poolPayment": "demo-pool-payment-1",
+    "provider": "org:demo-provider"
+   }
+  }
+ ],
+ "controls": {
+  "mustCloseZero": [
+   "2120",
+   "1900",
+   "2900",
+   "2400"
+  ],
+  "cashAccountsAllowed": false,
+  "requireOwnerMigrationApproval": true
+ },
+ "expected": {
+  "quantities": {
+   "1110": "100",
+   "2110": "-95900",
+   "2120": "0",
+   "3200": "5000",
+   "4210": "-1200",
+   "4930": "100"
+  },
+  "functionalTotals": {
+   "assets": "29600",
+   "liabilities": "-959",
+   "capital": "-29950",
+   "netIncome": "-1309"
+  }
+ },
+ "perspectives": {
+  "participant": {
+   "description": "How one organization or person sees the distributor book: its wallets and quotas are its assets; consumption, service income and platform fees are its own income and expenses. The same native splits are presented, never copied.",
+   "accounts": [
+    {
+     "code": "P1000",
+     "name": "资产",
+     "type": "ASSET",
+     "parent": null,
+     "unit": "CREDITS",
+     "placeholder": true
+    },
+    {
+     "code": "P1110",
+     "name": "Credit 可用",
+     "type": "ASSET",
+     "parent": "P1000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P1120",
+     "name": "配额预留",
+     "type": "ASSET",
+     "parent": "P1000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P2000",
+     "name": "负债",
+     "type": "LIABILITY",
+     "parent": null,
+     "unit": "CREDITS",
+     "placeholder": true
+    },
+    {
+     "code": "P3000",
+     "name": "权益",
+     "type": "EQUITY",
+     "parent": null,
+     "unit": "CREDITS",
+     "placeholder": true
+    },
+    {
+     "code": "P3100",
+     "name": "Credit 购入与赠送",
+     "type": "EQUITY",
+     "parent": "P3000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P3200",
+     "name": "Credit 兑出",
+     "type": "EQUITY",
+     "parent": "P3000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P4000",
+     "name": "收入",
+     "type": "INCOME",
+     "parent": null,
+     "unit": "CREDITS",
+     "placeholder": true
+    },
+    {
+     "code": "P4110",
+     "name": "服务收入",
+     "type": "INCOME",
+     "parent": "P4000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P4910",
+     "name": "服务退款",
+     "type": "INCOME",
+     "parent": "P4000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P5000",
+     "name": "费用",
+     "type": "EXPENSE",
+     "parent": null,
+     "unit": "CREDITS",
+     "placeholder": true
+    },
+    {
+     "code": "P5110",
+     "name": "服务消耗",
+     "type": "EXPENSE",
+     "parent": "P5000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P5210",
+     "name": "平台费",
+     "type": "EXPENSE",
+     "parent": "P5000",
+     "unit": "CREDITS",
+     "placeholder": false
+    }
+   ],
+   "own": {
+    "consumer-wallet": "P1110",
+    "quota-escrow": "P1120"
+   },
+   "rules": {
+    "purchase": {
+     "inflow": {
+      "account": "P3100"
+     }
+    },
+    "grant": {
+     "inflow": {
+      "account": "P3100"
+     }
+    },
+    "reserve": {},
+    "release": {},
+    "settle": {
+     "outflow": {
+      "account": "P5110"
+     },
+     "inflow": {
+      "account": "P4110",
+      "fee": "P5210",
+      "feeRole": "platform-fee"
+     }
+    },
+    "refund": {
+     "inflow": {
+      "account": "P5110"
+     },
+     "outflow": {
+      "account": "P4910",
+      "fee": "P5210",
+      "feeRole": "fee-refund"
+     }
+    },
+    "payout": {
+     "outflow": {
+      "account": "P3200"
+     }
+    }
+   }
+  }
+ }
+}
