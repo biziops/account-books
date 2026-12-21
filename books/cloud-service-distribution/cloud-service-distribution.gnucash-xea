@@ -299,6 +299,19 @@
     <act:parent type="new">d4690901d9155823943380c53fd132f0</act:parent>
   </gnc:account>
   <gnc:account version="2.0.0">
+    <act:name>兑换资金池 Exchange pool</act:name>
+    <act:id type="new">7dab17caf31a5092bbd62bb66666dd2c</act:id>
+    <act:type>LIABILITY</act:type>
+    <act:commodity>
+      <cmdty:space>ISO4217</cmdty:space>
+      <cmdty:id>CNY</cmdty:id>
+    </act:commodity>
+    <act:commodity-scu>100</act:commodity-scu>
+    <act:code>2140</act:code>
+    <act:description>Native profile commodity: CREDITS</act:description>
+    <act:parent type="new">d4690901d9155823943380c53fd132f0</act:parent>
+  </gnc:account>
+  <gnc:account version="2.0.0">
     <act:name>服务发布方往来 Provider settlement</act:name>
     <act:id type="new">13df192747095f1dbd554a226485d827</act:id>
     <act:type>LIABILITY</act:type>

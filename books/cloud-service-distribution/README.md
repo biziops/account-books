@@ -27,7 +27,7 @@ equal the distributor's obligations, and each participant's statements reconcile
 
 - 1100 pool clearing and receivables; 1210 the platform's own Credit; 1300 infrastructure
   equipment and depreciation.
-- 2110 customer wallets (available), 2120 quota escrow, 2130 subscription deferral;
+- 2110 customer wallets (available), 2120 quota escrow, 2130 subscription deferral, 2140 exchange-pool Credits;
   2210 provider payout pending; 2310/2320 supplier payables; 2400 approved cost
   provision; 2500 tax (inactive).
 - 3100 capital, 3200 Credit issuance (grants without cash), 3300 retained earnings,
@@ -50,6 +50,7 @@ system accounts by role rather than by hard-coded code.
 | `quota-escrow:*` → 2112 | `quota-escrow` | 2120 |
 | `system:issuance` → 3100 | `issuance` | 3200 (3100 is real capital) |
 | `system:revenue` → 4200 | `platform-fee` | 4210; own-service income splits to 4110–4130 |
+| `funds-pool:*` (Credits held by an exchange pool) → 2111 | `exchange-pool` | 2140 (still a Credit obligation, not cash) |
 
 Production posts cash purchases as issuance because cash custody lives in the funds-pool
 book; this profile shows the complete distributor entry (pool clearing against the

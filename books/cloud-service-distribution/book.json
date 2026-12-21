@@ -182,6 +182,15 @@
    "role": "subscription-deferred"
   },
   {
+   "code": "2140",
+   "name": "兑换资金池 Exchange pool",
+   "type": "LIABILITY",
+   "parent": "2100",
+   "unit": "CREDITS",
+   "placeholder": false,
+   "role": "exchange-pool"
+  },
+  {
    "code": "2200",
    "name": "服务发布方往来 Provider settlement",
    "type": "LIABILITY",
@@ -811,6 +820,30 @@
     "poolPayment": "demo-pool-payment-1",
     "provider": "org:demo-provider"
    }
+  },
+  {
+   "id": "013-pool-deposit",
+   "date": "2026-01-31",
+   "description": "消费方把 2,000 Credits 存入兑换资金池（仍是 Credit 义务，不是现金）",
+   "kind": "pool-deposit",
+   "legs": [
+    {
+     "account": "2110",
+     "value": "20",
+     "quantity": "2000",
+     "party": "org:demo-consumer"
+    },
+    {
+     "account": "2140",
+     "value": "-20",
+     "quantity": "-2000",
+     "party": "org:demo-consumer"
+    }
+   ],
+   "metadata": {
+    "demoOnly": true,
+    "cashMovement": false
+   }
   }
  ],
  "controls": {
@@ -826,11 +859,12 @@
  "expected": {
   "quantities": {
    "1110": "100",
-   "2110": "-95900",
+   "2110": "-93900",
    "2120": "0",
    "3200": "5000",
    "4210": "-1200",
-   "4930": "100"
+   "4930": "100",
+   "2140": "-2000"
   },
   "functionalTotals": {
    "assets": "29600",
@@ -862,6 +896,14 @@
     {
      "code": "P1120",
      "name": "配额预留",
+     "type": "ASSET",
+     "parent": "P1000",
+     "unit": "CREDITS",
+     "placeholder": false
+    },
+    {
+     "code": "P1130",
+     "name": "兑换资金池存入",
      "type": "ASSET",
      "parent": "P1000",
      "unit": "CREDITS",
@@ -950,7 +992,8 @@
    ],
    "own": {
     "consumer-wallet": "P1110",
-    "quota-escrow": "P1120"
+    "quota-escrow": "P1120",
+    "exchange-pool": "P1130"
    },
    "rules": {
     "purchase": {
@@ -989,7 +1032,8 @@
      "outflow": {
       "account": "P3200"
      }
-    }
+    },
+    "pool-deposit": {}
    }
   }
  }
