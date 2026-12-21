@@ -2,6 +2,7 @@
   "schema": "biziops.account-book-set/v1",
   "books": [
     {"id":"bifurcate-software","version":"0.1.0","state":"native-prototype","entity":"one software application operator","profile":"books/bifurcate-software/book.json"},
+    {"id":"cloud-service-distribution","version":"0.1.0","state":"native-prototype","entity":"cloud service distributor (Catalog operator)","profile":"books/cloud-service-distribution/book.json","perspectives":["distributor","participant"]},
     {"id":"funds-pool-treasury","state":"planned","entity":"cash pool and Credit issuer or exchange operator","boundary":"cash custody, redemption, exchange and issuer obligations; not owned by the software book"},
     {"id":"customer-service-provider","state":"planned","entity":"one customer publishing independently priced services","boundary":"customer-owned books and counterparties, not a shared platform book"},
     {"id":"cluster-provider-cost","state":"planned","entity":"infrastructure supplier","boundary":"device assets and actual provider costs; OpenCost estimates are management analysis until explicitly recognized"}

@@ -12,7 +12,7 @@ def tag(p,n):return '{'+NS[p]+'}'+n
 
 def render(profile):
     p=load(profile);root=E.Element(tag('','gnc-account-example'))
-    for name,value in [('title','Bifurcate 软件应用账户模板'),('short-description','Software operator business hierarchy'),('long-description','Synthetic software book hierarchy. Functional currency skeleton; the versioned native generator binds BFC and MODEL commodities and valuations.'),('exclude-from-select-all','1')]:E.SubElement(root,tag('gnc-act',name)).text=value
+    for name,value in [('title',p.get('title','Bifurcate 软件应用账户模板')),('short-description',p.get('shortDescription','Software operator business hierarchy')),('long-description',p.get('longDescription','Synthetic software book hierarchy. Functional currency skeleton; the versioned native generator binds BFC and MODEL commodities and valuations.')),('exclude-from-select-all','1')]:E.SubElement(root,tag('gnc-act',name)).text=value
     guid=lambda code:uuid.uuid5(uuid.NAMESPACE_URL,'https://github.com/biziops/account-books/'+p['id']+'/'+code).hex
     a=E.SubElement(root,tag('gnc','account'),version='2.0.0');E.SubElement(a,tag('act','name')).text='Root Account';E.SubElement(a,tag('act','id'),type='new').text=guid('root');E.SubElement(a,tag('act','type')).text='ROOT';E.SubElement(a,tag('act','commodity-scu')).text='0'
     for item in p['accounts']:
